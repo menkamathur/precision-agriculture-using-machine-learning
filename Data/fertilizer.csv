@@ -1,6 +1,6 @@
 ,Crop,N,P,K,pH,soil_moisture
 0,rice,80,40,40,5.5,30
-3,maize,80,40,20,5.5,50
+3,maize,80,40,20,5.5,50 
 5,chickpea,40,60,80,5.5,60
 12,kidneybeans,20,60,20,5.5,45
 13,pigeonpeas,20,60,20,5.5,45

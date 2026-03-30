@@ -1,8 +1,6 @@
 import torch 
 import torch.nn as nn
 import torch.nn.functional as F
-
-
 def ConvBlock(in_channels, out_channels, pool=False):
     layers = [nn.Conv2d(in_channels, out_channels, kernel_size=3, padding=1),
              nn.BatchNorm2d(out_channels),
@@ -10,13 +8,10 @@ def ConvBlock(in_channels, out_channels, pool=False):
     if pool:
         layers.append(nn.MaxPool2d(4))
     return nn.Sequential(*layers)
-
-
 # Model Architecture
 class ResNet9(nn.Module):
     def __init__(self, in_channels, num_diseases):
         super().__init__()
-        
         self.conv1 = ConvBlock(in_channels, 64)
         self.conv2 = ConvBlock(64, 128, pool=True) # out_dim : 128 x 64 x 64 
         self.res1 = nn.Sequential(ConvBlock(128, 128), ConvBlock(128, 128))

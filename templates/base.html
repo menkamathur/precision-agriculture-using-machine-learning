@@ -21,14 +21,16 @@
             <div class="row">
                 <div class="col-lg-6 col-md-12 col-12 site-title text-center text-white">
                     <a href="{{ url_for('hello_world') }}" style="text-decoration: none;">
-                        <h4 class="font-weight-bolder text-white" style="font-family: 'Arima Madurai', cursive;">Precision Agriculture Using ML & IOT</h4>
+                        <h4 class="font-weight-bolder text-white" style="font-family: 'Arima Madurai', cursive;">Precision Agriculture Using ML</h4>
                     </a>
                     </a>
                 </div>
                 <div class="col-lg-6 col-md-6 col-12 text-center text-white">
-                    <a href="{{ url_for('login') }}" class="px-2 text-white mx-2 font-weight-bold bg-gradient bg-primary p-2 rounded" style="text-decoration: none;">Login</a>
-                    <a href="{{ url_for('signup') }}" class="px-2 text-white mx-2 font-weight-bold bg-gradient p-2 rounded" style="text-decoration: none;">Signup</a>
-                    <a href="{{ url_for('AdminLogin') }}" class="px-2 text-white mx-2 font-weight-bold bg-gradient bg-success p-2 rounded" style="text-decoration: none;">Admin login</a>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <a href="{{ url_for('login') }}" class="px-2 text-white mx-1 font-weight-bold bg-gradient bg-primary p-2 rounded" style="text-decoration: none;">Login</a>
+                        <a href="{{ url_for('signup') }}" class="px-2 text-white mx-1 font-weight-bold bg-gradient bg-info p-2 rounded" style="text-decoration: none;">Signup</a>
+                        <a href="{{ url_for('AdminLogin') }}" class="px-2 text-white mx-1 font-weight-bold bg-gradient bg-success p-2 rounded" style="text-decoration: none;">Admin Login</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -44,7 +46,7 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ url_for('aboutus') }}">Aboutus</a>
+                            <a class="nav-link" href="{{ url_for('aboutus') }}">About Us</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="{{ url_for('contact') }}">Contact</a>
@@ -55,6 +57,23 @@
             </nav>
         </div>
     </header>
+    
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="container mt-3">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else 'success' if category == 'success' else 'info' }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    
     {% block body %} {% endblock body %}
 
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>

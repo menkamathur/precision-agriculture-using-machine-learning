@@ -1,16 +1,18 @@
-@import url("https://fonts.googleapis.com/css2?family=Anton&family=Gugi&family=Lato:ital@1&family=Roboto:ital@1&family=Sofia&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Source+Sans+Pro&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&display=swap");
+/* === GLOBAL FONT: TIMES NEW ROMAN === */
 :root {
     --light-gray: #343a40;
     --border: #2b303218;
     --text-color: #ff686b;
-    --roboto: "Roboto", sans-serif;
-    --gugi: "Gugi", cursive;
-    --sofia: "sofia", cursive;
-    --sans: "Source Sans Pro", sans-serif;
 }
 
+/* === Apply Times New Roman Everywhere === */
+* {
+    font-family: "Arial", Times, serif !important;
+    letter-spacing: 0.3px;
+    word-spacing: 0.5px;
+}
+
+/* Global Colors */
 .primary-color {
     color: var(--primary-color);
 }
@@ -23,64 +25,45 @@
     color: var(--text-color);
 }
 
-.font-roboto {
-    font-family: var(--roboto);
-}
-
 .lightblue {
     color: lightblue;
 }
 
+/* Layout and Base Styles */
 body,
 html {
     height: 100%;
     overflow-x: hidden;
     max-width: 100%;
     margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #212529;
 }
 
-
-/*header*/
-
+/* Header Section */
 header {
     background-color: var(--light-gray);
-    font-family: var(--sans);
 }
 
 header .site-title {
-    font-family: var(--sans);
     font-weight: bolder;
 }
 
-.container .dropdowm-toggle,
-.container .dropdowm-item {
-    font-size: 0.5em;
-}
-
-.header-links a {
-    font-size: 0.9em;
-    text-decoration: none;
-    color: white;
-}
-
-
-/* Navigation menew */
-
+/* Navbar Section */
 .navbar-nav {
     padding: 0.5em 0em;
 }
 
 .navbar-nav .nav-link {
-    /* font-size: 0.9em; */
     color: var(--light-gray) !important;
-    font-family: var(--sans);
 }
 
 .navbar-nav .nav-item .nav-link {
     padding: 0 1em;
 }
 
+/* Map Section */
 .map-container {
     overflow: hidden;
     padding-bottom: 10%;
@@ -98,6 +81,7 @@ header .site-title {
     position: absolute;
 }
 
+/* Centered Elements */
 .containers {
     position: relative;
     text-align: center;
@@ -111,9 +95,7 @@ header .site-title {
     transform: translate(-50%, -50%);
 }
 
-
-/* image section */
-
+/* Hero Section */
 .hero-image1 {
     background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url("/static/images/1.jpeg");
     height: 100% !important;
@@ -132,6 +114,7 @@ header .site-title {
     color: white;
 }
 
+/* Button/View Style */
 .view {
     background-color: #82ae46;
     border-radius: 25px;
@@ -142,6 +125,7 @@ header .site-title {
     opacity: 50%;
 }
 
+/* Testimonial Section */
 .testimony .colum1 {
     cursor: pointer;
     transition: transform 0.5s;
@@ -163,6 +147,7 @@ header .site-title {
     position: relative;
 }
 
+/* Hero Section 2 */
 .hero-image2 {
     background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url("https://images.pexels.com/photos/4117544/pexels-photo-4117544.jpeg?auto=compress&cs=tinysrgb&dpr=3&h=750&w=1260");
     height: 100% !important;
@@ -181,57 +166,38 @@ header .site-title {
     color: white;
 }
 
-.card1 {
+/* Card Effects */
+.card1, .card2 {
     transition: all 0.2s ease;
     border: none;
 }
 
-.card1:hover {
+.card1:hover, .card2:hover {
     transition: all 0.8s ease;
-    transform: translate(-0.2%, -5%);
     box-shadow: 20px 26px 56px #363636;
 }
 
-.card2 {
-    transition: all 0.2s ease;
-    border: none;
-}
-
-.card2:hover {
-    transition: all 0.8s ease;
-    /* transform: translate(-0.2%,-5%); */
-    box-shadow: 20px 26px 56px #363636;
-}
-
-@import url(https://fonts.googleapis.com/css?family=Raleway:400,500,800);
-@import url('https://fonts.googleapis.com/css?family=Arima+Madurai:300');
+/* Image Flip Effect Section */
 figure.snip1256 {
-    font-family: 'Arima Madurai', cursive;
     color: #fff;
     position: relative;
     overflow: hidden;
     margin: 10px;
     width: 100%;
-    color: #ffffff;
     text-align: left;
     background-color: #07090c;
     font-size: 16px;
-    -webkit-perspective: 50em;
     perspective: 50em;
 }
 
 figure.snip1256 * {
-    -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -webkit-transition: all 0.6s ease;
     transition: all 0.6s ease;
 }
 
 figure.snip1256 img {
     opacity: 1;
     width: 100%;
-    -webkit-transform-origin: 50% 100%;
-    -ms-transform-origin: 50% 100%;
     transform-origin: 50% 100%;
 }
 
@@ -240,10 +206,7 @@ figure.snip1256 figcaption {
     top: 10%;
     left: 5%;
     width: 100%;
-    -webkit-transform: rotateX(-90deg);
     transform: rotateX(-90deg);
-    -webkit-transform-origin: 50% -50%;
-    -ms-transform-origin: 50% -50%;
     transform-origin: 50% -50%;
     z-index: 1;
     opacity: 0;
@@ -283,16 +246,13 @@ figure.snip1256 .read-more:hover {
 
 figure.snip1256:hover img,
 figure.snip1256.hover img {
-    -webkit-transform: rotateX(90deg);
     transform: rotateX(90deg);
     opacity: 0;
 }
 
 figure.snip1256:hover figcaption,
 figure.snip1256.hover figcaption {
-    -webkit-transform: rotateX(0deg);
     transform: rotateX(0deg);
     opacity: 1;
-    -webkit-transition-delay: 0.2s;
     transition-delay: 0.2s;
 }
